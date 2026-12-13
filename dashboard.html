@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TubeVault — Tableau de bord</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="left">
+        <div class="logo">TV</div>
+        <div>
+          <h1>Tableau de bord</h1>
+          <p class="subtitle">Vos vidéos YouTube sauvegardées</p>
+        </div>
+      </div>
+      <button id="close-dashboard" class="btn-close">Fermer</button>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <input type="text" id="search" placeholder="Rechercher titre, chaîne, tags…" />
+        <select id="filter-status">
+          <option value="all">Tous les statuts</option>
+          <option value="to_watch">À voir</option>
+          <option value="to_rewatch">À revoir / Référence</option>
+        </select>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div id="empty" class="empty" style="display: none;">
+        <p>Aucune vidéo correspondante.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span class="version">TubeVault 1.0.0</span>
+    </footer>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

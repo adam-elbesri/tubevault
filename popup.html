@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TubeVault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">TV</div>
+      <h1>TubeVault</h1>
+      <button id="dashboard-btn" class="btn-outline">Tableau de bord</button>
+    </header>
+
+    <main>
+      <section class="current-video" id="current-video" style="display: none;">
+        <div class="thumbnail-wrapper">
+          <img id="thumb" class="thumbnail" alt="Aperçu de la vidéo">
+          <div class="timestamp-badge" id="timestamp-badge">0:00</div>
+        </div>
+
+        <div class="infos">
+          <h2 id="video-title"></h2>
+          <p id="video-channel"></p>
+          <p id="video-url" class="url"></p>
+        </div>
+
+        <!-- Bouton principal visible immédiatement -->
+        <div class="save-action">
+          <button id="save-btn" class="btn-primary">Sauvegarder la vidéo</button>
+          <div id="save-status" class="save-status"></div>
+        </div>
+
+        <!-- Détails optionnels -->
+        <div class="details">
+          <label class="field-label">
+            Statut
+            <select id="status">
+              <option value="to_watch">À voir</option>
+              <option value="to_rewatch">À revoir / Référence</option>
+            </select>
+          </label>
+
+          <div class="tags-row">
+            <label class="field-label">Tags</label>
+            <div class="tags-row-inner">
+              <input type="text" id="tag-input" placeholder="ex: dev, tuto" />
+              <button id="add-tag" class="btn-small">Ajouter</button>
+            </div>
+            <div id="tags-list" class="tags-list"></div>
+          </div>
+
+          <label class="field-label">
+            Note personnelle
+            <textarea id="note" rows="2" placeholder="Votre note personnelle…"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="empty" id="empty-state">
+        <p>Ouvrez cette extension sur une page YouTube <code>/watch</code> pour sauvegarder la vidéo en cours.</p>
+        <button id="open-dashboard-btn" class="btn-outline">Ouvrir le tableau de bord</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="version">TubeVault 1.0.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
